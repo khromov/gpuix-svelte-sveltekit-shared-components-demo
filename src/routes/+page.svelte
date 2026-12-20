@@ -9,7 +9,8 @@
 <main>
 	<Showcase />
 	<footer>
-		The same components open in a native window with <code>npm start</code>. Source on
+		The same components open in a native window with <code>npm start</code>.
+		<a href="/tailwind">Try the Tailwind CSS v4 demo</a>. Source on
 		<a href="https://github.com/khromov/gpuix-svelte-sveltekit-shared-components-demo">GitHub</a>, built on
 		<a href="https://github.com/khromov/gpuix-svelte">gpuix-svelte</a>.
 	</footer>

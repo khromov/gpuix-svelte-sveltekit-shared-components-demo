@@ -231,9 +231,7 @@
 					<Scroller gap={4} pad="0 10px 0 0" testid="list">
 						{#each ITEMS as item, i (item.name)}
 							<div
-								class="line"
-								class:compact
-								class:selected={selected === item.name}
+								class={['line', compact && 'compact', selected === item.name && 'selected']}
 								role="option"
 								aria-selected={selected === item.name}
 								tabindex={item.name === active ? 0 : -1}
