@@ -7,7 +7,7 @@
 		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*",
 		"#attributes": {
-			"custom-renderer": "./src/lib/attributes/gpui.ts",
+			"svelte-custom-renderer": "./src/lib/attributes/gpui.ts",
 			"default": "./src/lib/attributes/dom.ts"
 		}
 	},
@@ -15,6 +15,7 @@
 		"dev": "node dev.ts",
 		"dev:web": "vite dev --open",
 		"dev:gpuix": "node node_modules/gpuix-svelte/bin/gpuix-svelte.js app.ts",
+		"dev:tailwind:gpuix": "node node_modules/gpuix-svelte/bin/gpuix-svelte.js tailwind.ts",
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
@@ -24,9 +25,10 @@
 		"format": "prettier --write .",
 		"lint": "prettier --check .",
 		"start": "node dev.ts",
-		"test": "npm run test:dom && npm run test:gpuix",
+		"test": "npm run test:dom && npm run test:gpuix && npm run test:tailwind",
 		"test:dom": "vitest run",
-		"test:gpuix": "node node_modules/gpuix-svelte/bin/gpuix-svelte.js test.ts"
+		"test:gpuix": "node node_modules/gpuix-svelte/bin/gpuix-svelte.js test.ts",
+		"test:tailwind": "node node_modules/gpuix-svelte/bin/gpuix-svelte.js test-tailwind.ts"
 	},
 	"dependencies": {
 		"gpuix-svelte": "file:../gpuix-svelte"
@@ -35,12 +37,17 @@
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/vite-plugin-svelte": "^7.2.0",
+		"@tailwindcss/node": "^4.3.3",
+		"@tailwindcss/oxide": "^4.3.3",
+		"@tailwindcss/vite": "^4.3.3",
 		"@types/node": "^26.6.5",
 		"happy-dom": "^21.0.4",
+		"lightningcss": "^1.33.0",
 		"prettier": "^3.9.10",
 		"prettier-plugin-svelte": "^4.1.1",
-		"svelte": "^5.57.2",
+		"svelte": "^5.59.1",
 		"svelte-check": "^4.6.0",
+		"tailwindcss": "^4.3.3",
 		"typescript": "^6.0.3",
 		"vite": "^8.3.0",
 		"vitest": "^5.1.0"

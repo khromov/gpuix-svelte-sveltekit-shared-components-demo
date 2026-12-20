@@ -39,7 +39,7 @@ and what the keyboard alone can do.
   `src/GpuixSvelteApp.svelte` are the desktop side, started through gpuix-svelte's launcher.
 - `src/lib/theme.svelte.ts` holds the palette; one `set_css_vars` call applies it on both renderers.
 
-The trick is in gpuix-svelte's package exports. Without the `custom-renderer` condition, which only
+The trick is in gpuix-svelte's package exports. Without the `svelte-custom-renderer` condition, which only
 its desktop tooling sets, `gpuix-svelte` resolves to the DOM build of the package and its components to
 DOM versions, so SvelteKit gets the browser side with no configuration. `IS_GPUIX` tells a component
 which side it is on. The components use it for two attributes that GPUI needs and the DOM does not
@@ -56,8 +56,16 @@ and the shared components have to pass both. The full set of rules is in gpuix-s
 
 Each component spreads the props it does not use itself onto its root `div`, typed with `DivProps` from
 `src/lib/gpui.ts`. The div's attributes come from `#attributes`, which resolves on the same
-`custom-renderer` condition as gpuix-svelte, so each typecheck sees its own renderer's div: `title`
+`svelte-custom-renderer` condition as gpuix-svelte, so each typecheck sees its own renderer's div: `title`
 passes the DOM check and fails the GPUI one, `testid` the reverse, and only what suits both passes both.
+
+## Tailwind CSS v4 demo
+
+`/tailwind` (`src/routes/tailwind/+page.svelte`) and `npm run dev:tailwind:gpuix` (`tailwind.ts`)
+render the same `src/lib/tailwind/TailwindBoard.svelte` component and `src/tailwind.css` stylesheet through
+`@tailwindcss/vite` on the web and `gpuix-svelte/tailwind` on GPUI (requires
+[khromov/gpuix-svelte#103](https://github.com/khromov/gpuix-svelte/pull/103)). `npm run test:tailwind`
+checks the GPUI side headlessly alongside `src/tailwind.test.ts` in Vitest.
 
 Fonts and scrollbars differ between a browser and GPUI, so the two never match to the pixel.
 Everything else does.

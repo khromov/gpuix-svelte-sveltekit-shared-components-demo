@@ -52,8 +52,8 @@
 	onclick={flip}
 	onkeydown={keydown}
 >
-	<div class="track" class:on={checked}>
-		<div class="knob" class:on={checked} {...slide}></div>
+	<div class={['track', checked && 'on']}>
+		<div class={['knob', checked && 'on']} {...slide}></div>
 	</div>
 	<div class="label">{label}</div>
 </div>
